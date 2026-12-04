@@ -119,7 +119,7 @@ export function play(pre, mod, opts = {}) {
     render = (t) => {
       const now = performance.now();
       if (now - checked > 500) { checked = now; measure(); }
-      const cw = px * CELL_W, ch = cw * aspect, dpr = Math.min(2, window.devicePixelRatio || 1);
+      const cw = px * CELL_W, ch = cw * aspect, dpr = 1 /* no retina scaling: hemat paint */;
       const k = raw && cw < MERGE_PX ? Math.ceil(MERGE_PX / cw) : 1;
       const f = k > 1 ? restyle(raw(t), meta.palette, { ...look, merge: k }) : draw(t);
       const W = Math.ceil(meta.cols * cw), H = Math.ceil(meta.rows * ch);
@@ -136,7 +136,7 @@ export function play(pre, mod, opts = {}) {
   render(opts.t0 ?? 0);
   if (reduce || meta.still) return () => {};
   let raf = 0, visible = true, elapsed = opts.t0 ?? 0, prev = 0, stopped = false;
-  const step = 1000 / Math.min(meta.fps, opts.maxFps || 60);
+  const step = 1000 / Math.min(meta.fps, 8); /* cap 8fps */
   // A random phase per player: a page of cards started together would otherwise all
   // redraw on the same frame (one long frame, then idle ones), which reads as stutter.
   let last = (typeof performance !== "undefined" ? performance.now() : 0) - Math.random() * step;
