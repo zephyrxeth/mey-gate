@@ -81,12 +81,12 @@
   body.slide .half.off.rev{transform:translateX(9%)}
   body.slide .half .go{opacity:0}
   
-  /* bunga aesthetic: opacity rendah, warna invert section */
+/* bunga watercolor: opacity rendah, warna invert section */
   .flowers{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
-  .flowers svg{position:absolute;animation:fl-drift linear infinite alternate}
-  @keyframes fl-drift{from{transform:translateY(-18px) rotate(-8deg)}to{transform:translateY(22px) rotate(10deg)}}
-  .lpk .flowers{color:rgba(31,82,214,.7);opacity:.18}
-  .lkp .flowers{color:rgba(255,255,255,.65);opacity:.17}
+  .flowers svg{position:absolute;animation:fl-drift ease-in-out infinite alternate;will-change:transform}
+  @keyframes fl-drift{from{transform:translate(-14px,-20px) rotate(-7deg) scale(1)}to{transform:translate(16px,24px) rotate(8deg) scale(1.07)}}
+  .lpk .flowers{opacity:.16}
+  .lkp .flowers{opacity:.15}
   @media (prefers-reduced-motion: reduce){.flowers svg{animation:none}}
   @media (prefers-reduced-motion: reduce){
     .half,.script,.go,
@@ -129,26 +129,52 @@
     });
   });
 </script>
+
 <script>
-  // bunga: 6 per section, posisi & durasi acak, drift pelan
+  // bunga watercolor: kelopak blob organik + displacement, gradasi bleed ke tepi
   (function(){
-    const PETAL = '<g><ellipse cx="0" cy="-13" rx="5.5" ry="13" transform="rotate({A})"/><ellipse cx="0" cy="-13" rx="5.5" ry="13" transform="rotate({B})"/><ellipse cx="0" cy="-13" rx="5.5" ry="13" transform="rotate({C})"/><ellipse cx="0" cy="-13" rx="5.5" ry="13" transform="rotate({D})"/><ellipse cx="0" cy="-13" rx="5.5" ry="13" transform="rotate({E})"/><circle r="5" fill="currentColor"/></g>';
+    if (document.querySelector('.flowers')) return;
+    const NS = 'http://www.w3.org/2000/svg';
+    const defs = document.createElementNS(NS, 'svg');
+    defs.setAttribute('width', '0'); defs.setAttribute('height', '0');
+    defs.setAttribute('aria-hidden', 'true'); defs.style.position = 'absolute';
+    defs.innerHTML = '<defs>' +
+      '<filter id="wc-edge" x="-30%" y="-30%" width="160%" height="160%">' +
+        '<feTurbulence type="fractalNoise" baseFrequency="0.035 0.05" numOctaves="3" seed="7" result="n"/>' +
+        '<feDisplacementMap in="SourceGraphic" in2="n" scale="9"/>' +
+      '</filter>' +
+      '<radialGradient id="pg-blue"><stop offset="0" stop-color="#1F52D6" stop-opacity=".9"/><stop offset=".55" stop-color="#1F52D6" stop-opacity=".45"/><stop offset="1" stop-color="#1F52D6" stop-opacity="0"/></radialGradient>' +
+      '<radialGradient id="pg-white"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".85"/><stop offset=".55" stop-color="#DCE9FF" stop-opacity=".4"/><stop offset="1" stop-color="#DCE9FF" stop-opacity="0"/></radialGradient>' +
+    '</defs>';
+    document.body.appendChild(defs);
+    function flower(gradId){
+      const svg = document.createElementNS(NS, 'svg');
+      svg.setAttribute('viewBox', '-50 -50 100 100');
+      svg.setAttribute('aria-hidden', 'true');
+      let petals = '';
+      for (let i = 0; i < 6; i++) {
+        const r = i * 60 + (Math.random() * 10 - 5);
+        petals += '<path d="M0 -14 C11 -26 24 -14 17 0 C14 6 8 9 0 9 C-8 9 -14 6 -17 0 C-24 -14 -11 -26 0 -14 Z" fill="url(#' + gradId + ')" transform="rotate(' + r + ')"/>';
+      }
+      svg.innerHTML = '<g filter="url(#wc-edge)">' +
+        '<circle r="26" fill="url(#' + gradId + ')" opacity=".5"/>' +
+        petals +
+        '<circle r="3.5" fill="url(#' + gradId + ')"/></g>';
+      return svg;
+    }
     document.querySelectorAll('.half').forEach(half => {
+      const grad = half.classList.contains('lkp') ? 'pg-white' : 'pg-blue';
       const box = document.createElement('div');
       box.className = 'flowers'; box.setAttribute('aria-hidden', 'true');
-      for (let i = 0; i < 7; i++) {
-        const size = 60 + Math.random() * 110;
-        const a = Math.random() * 72;
-        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-        svg.setAttribute('viewBox', '-40 -40 80 80');
+      const spots = [[10,14,190],[64,6,150],[84,44,210],[24,52,160],[52,72,230],[88,80,140],[38,30,120]];
+      spots.forEach(([x, y, size], i) => {
+        const svg = flower(grad);
+        svg.style.left = x + '%'; svg.style.top = y + '%';
         svg.setAttribute('width', size); svg.setAttribute('height', size);
-        svg.style.left = (4 + Math.random() * 88) + '%';
-        svg.style.top = (2 + Math.random() * 82) + '%';
-        svg.style.animationDuration = (9 + Math.random() * 10) + 's';
-        svg.style.animationDelay = (-Math.random() * 10) + 's';
-        svg.innerHTML = PETAL.replace(/\{A\}/g, a).replace(/\{B\}/g, a + 72).replace(/\{C\}/g, a + 144).replace(/\{D\}/g, a + 216).replace(/\{E\}/g, a + 288);
+        svg.style.animationDuration = (11 + Math.random() * 8) + 's';
+        svg.style.animationDelay = (-Math.random() * 12) + 's';
         box.appendChild(svg);
-      }
+      });
       half.prepend(box);
     });
   })();
