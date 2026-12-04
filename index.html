@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>MEY — Lembaga Kecantikan Soreang</title>
+<meta name="description" content="LPK & LKP MEY — lembaga pelatihan dan kursus tata kecantikan di Soreang, Kabupaten Bandung. Pilih destinasi: LPK (terang) atau LKP (gelap).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+  :root{--blue:#1F52D6;--blue-2:#2F6BEA;--navy:#0A1633;--ink:#1d1d1f;--ice-ink:#F1F6FF}
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{font-family:'Figtree',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+  ::selection{background:var(--blue);color:#fff}
+  a{text-decoration:none;color:inherit}
+  .split{display:flex;height:100dvh;width:100vw}
+  .half{position:relative;flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(24px,5vw,72px);
+    transition:flex .45s cubic-bezier(.4,0,.2,1);cursor:pointer;overflow:hidden}
+  .half:hover,.half:focus-visible{flex:1.35;outline:none}
+  /* LPK — terang */
+  .lpk{background:
+    radial-gradient(55% 60% at 20% 12%, #DCE8FF 0%, transparent 60%),
+    radial-gradient(50% 55% at 85% 28%, #C9DBFF 0%, transparent 62%),
+    radial-gradient(60% 55% at 50% 100%, #B9D0FF 0%, transparent 65%),
+    #FFFFFF;color:var(--ink)}
+  /* LKP — gelap */
+  .lkp{background:linear-gradient(165deg,#0E1E45 0%,#0A1633 55%,#0D214E 100%);color:var(--ice-ink)}
+  /* grain di kedua sisi */
+  .half::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.09;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+  .lpk::before{mix-blend-mode:multiply}
+  .lkp::before{mix-blend-mode:overlay}
+  /* garis pembatas */
+  .divider{position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(31,82,214,.25);z-index:5}
+  .content{position:relative;z-index:2}
+  .script{font-family:'Pinyon Script',cursive;font-weight:400;font-size:clamp(52px,7vw,110px);line-height:1;display:block;
+    transform:rotate(-6deg);transform-origin:left bottom;margin-bottom:-.18em;pointer-events:none;
+    transition:transform .45s cubic-bezier(.4,0,.2,1)}
+  .lpk .script{color:var(--blue)}
+  .lkp .script{color:#8FB0FF}
+  .half:hover .script{transform:rotate(-6deg) translateY(-6px)}
+  .type{font-size:clamp(30px,3.6vw,54px);font-weight:700;letter-spacing:-.028em;line-height:1.04}
+  .sub{margin-top:16px;font-size:clamp(13px,1.1vw,15.5px);max-width:38ch}
+  .lpk .sub{color:#424245}
+  .lkp .sub{color:#BBD0F5}
+  .go{display:inline-flex;align-items:center;gap:8px;margin-top:26px;font-weight:600;font-size:clamp(13.5px,1.1vw,15px);
+    border-radius:999px;padding:12px 22px;transition:transform .25s, box-shadow .25s}
+  .lpk .go{background:linear-gradient(120deg,#1F52D6,#2F6BEA 55%,#7FA6F5);color:#fff}
+  .lkp .go{background:transparent;border:1px solid rgba(143,176,255,.5);color:#DCE9FF}
+  .half:hover .go{transform:translateX(4px)}
+  .lpk:hover .go{box-shadow:0 10px 24px -10px rgba(31,82,214,.5)}
+  .lkp:hover .go{background:rgba(47,107,234,.14)}
+  .top{position:absolute;top:clamp(20px,4vw,48px);left:clamp(24px,5vw,72px);z-index:2;display:flex;align-items:center;gap:10px;
+    font-weight:800;font-size:15px;letter-spacing:-.01em}
+  .mark{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-weight:800;font-size:11px;letter-spacing:.02em}
+  .lpk .mark{background:var(--blue);color:#fff}
+  .lkp .mark{background:rgba(143,176,255,.18);color:#DCE9FF;border:1px solid rgba(143,176,255,.4)}
+  .badge{position:absolute;top:clamp(20px,4vw,48px);right:clamp(24px,5vw,72px);z-index:2;font-size:11.5px;font-weight:600;
+    border-radius:999px;padding:6px 13px}
+  .lpk .badge{background:rgba(31,82,214,.08);color:#3E5AA8;border:1px solid #C9DAFF}
+  .lkp .badge{background:rgba(47,107,234,.18);color:#DCE9FF;border:1px solid rgba(143,176,255,.4)}
+  .arrow{transition:transform .25s}
+  .half:hover .arrow{transform:translateX(3px)}
+  @media(max-width:820px){
+    .split{flex-direction:column}
+    .divider{left:0;right:0;top:50%;bottom:auto;width:auto;height:1px}
+    .half{padding:28px 24px 34px}
+    .script{font-size:44px;margin-bottom:-.14em}
+    .type{font-size:26px}
+    .sub{display:none}
+    .go{margin-top:16px;padding:10px 18px;font-size:13.5px}
+    .top{top:18px;left:24px}
+    .badge{display:none}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .half,.script,.go,.arrow{transition:none}
+  }
+</style>
+</head>
+<body>
+<div class="split">
+  <a class="half lpk" href="https://lpk-mey.vercel.app/">
+    <div class="top"><span class="mark">MEY</span> LPK MEY</div>
+    <span class="badge">Lembaga Pelatihan Kerja</span>
+    <div class="content">
+      <span class="script" aria-hidden="true">mey</span>
+      <div class="type">LPK MEY</div>
+      <p class="sub">Pelatihan kerja tata kecantikan — makeup artist, hair do, perawatan kulit, nail art.</p>
+      <span class="go">Masuk LPK <span class="arrow">→</span></span>
+    </div>
+  </a>
+  <div class="divider" aria-hidden="true"></div>
+  <a class="half lkp" href="https://lkp-mey.vercel.app/">
+    <div class="top"><span class="mark">MEY</span> LKP MEY</div>
+    <span class="badge">Terdaftar resmi · Kemendikdasmen</span>
+    <div class="content">
+      <span class="script" aria-hidden="true">mey</span>
+      <div class="type">LKP MEY</div>
+      <p class="sub">Lembaga kursus dan pelatihan kecantikan — tata rias, rambut, dan kulit.</p>
+      <span class="go">Masuk LKP <span class="arrow">→</span></span>
+    </div>
+  </a>
+</div>
+</body>
+</html>
