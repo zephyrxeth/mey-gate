@@ -92,10 +92,12 @@
   
 /* bunga watercolor: opacity rendah, warna invert section */
   .flowers{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
-  .flowers img{position:absolute;will-change:transform}
+  .flowers pre{position:absolute;margin:0;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-weight:700;white-space:pre;line-height:1.15;will-change:transform;letter-spacing:.04em}
+  .lpk .flowers pre{color:#1F52D6}
+  .lkp .flowers pre{color:#EAF1FF}
   @keyframes fl-drift{from{transform:translate(-14px,-20px) rotate(-7deg) scale(1)}to{transform:translate(16px,24px) rotate(8deg) scale(1.07)}}
-  .lpk .flowers{opacity:.24}
-  .lkp .flowers{opacity:.26}
+  .lpk .flowers{opacity:.2}
+  .lkp .flowers{opacity:.22}
   @media (prefers-reduced-motion: reduce){.flowers svg{animation:none}}
   @media (prefers-reduced-motion: reduce){
     .half,.script,.go,
@@ -140,23 +142,65 @@
 </script>
 
 
+
 <script>
-  // bunga watercolor (asset PNG hasil generate): drift pelan, opacity rendah
+  // bunga ASCII: typographic, drift pelan, opacity rendah, warna invert section
   (function(){
     if (document.querySelector('.flowers')) return;
-    document.querySelectorAll('.half').forEach(half => {
-      const base = half.classList.contains('lkp') ? 'flower-white' : 'flower-blue';
+    const ART = [
+`      _(_)_       `,
+`    (_)@(_)\      `,
+`     (_)._        `,
+`      | |         `,
+`   \  | |  /      `,
+`    \_|_|_/       `,
+`      | |         `,
+`     __|__        `,
+`    /     \       `,
+`   '-------'      `,
+`                  `,
+      ,
+`    \  |  /       `,
+`  -- ( @ ) --     `,
+`    /  |  \       `,
+`      \|/         `,
+`       |          `,
+`    \__|__/       `,
+`       |          `,
+`                  `,
+      ,
+`     .==.         `,
+`    ( '\ )        `,
+`   ( (  ) )       `,
+`    (_)(_)        `,
+`      ||          `,
+`   \  ||  /       `,
+`    \_||_/        `,
+`      ||          `,
+`   ~~~~~~~~~      `,
+`                  `,
+      ,
+`     (\_/)        `,
+`    ( (\) )       `,
+`     )_(          `,
+`      |           `,
+`   \  |  /        `,
+`    \ | /         `,
+`      |           `,
+`   \__|_/         `,
+`                  `
+    ];
+    document.querySelectorAll('.half').forEach((half, hi) => {
       const box = document.createElement('div');
       box.className = 'flowers'; box.setAttribute('aria-hidden', 'true');
-      const spots = [[8,10,300],[60,4,230],[80,40,330],[20,50,260],[50,68,360],[86,78,220],[36,26,190],[70,84,280]];
-      spots.forEach(([x, y, size], i) => {
-        const img = document.createElement('img');
-        img.src = base + '-' + (i % 3) + '.png';
-        img.alt = ''; img.setAttribute('aria-hidden', 'true'); img.draggable = false;
-        img.style.cssText = 'position:absolute;left:' + x + '%;top:' + y + '%;width:' + size + 'px;pointer-events:none;user-select:none;';
-        img.style.animation = 'fl-drift ' + (11 + Math.random() * 8) + 's ease-in-out ' + (-Math.random() * 12) + 's infinite alternate';
-        img.style.opacity = (i % 3 === 0 ? 1 : (i % 3 === 1 ? .65 : .45));
-        box.appendChild(img);
+      const spots = [[6,8,15],[58,4,12],[80,36,17],[16,48,13],[48,62,19],[84,74,11],[30,24,11],[64,80,14],[40,40,12],[12,70,14]];
+      spots.forEach(([x, y, fs], i) => {
+        const pre = document.createElement('pre');
+        pre.textContent = ART[i % ART.length];
+        pre.style.cssText = 'left:' + x + '%;top:' + y + '%;font-size:' + (fs + 8) + 'px;pointer-events:none;user-select:none;';
+        pre.style.opacity = (i % 3 === 0 ? .9 : (i % 3 === 1 ? .6 : .4));
+        pre.style.animation = 'fl-drift ' + (10 + Math.random() * 9) + 's ease-in-out ' + (-Math.random() * 12) + 's infinite alternate';
+        box.appendChild(pre);
       });
       half.prepend(box);
     });
