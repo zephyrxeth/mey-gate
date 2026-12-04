@@ -92,6 +92,10 @@
   
 /* bunga watercolor: opacity rendah, warna invert section */
   .flowers{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+  .ascii-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1;opacity:.17}
+  .ascii-bg ascii-art{display:block}
+  .lpk .ascii-bg{filter:saturate(.2)}
+  .lkp .ascii-bg{filter:saturate(.15)}
   .flowers pre{position:absolute;margin:0;color:inherit;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-weight:700;white-space:pre;line-height:1.15;will-change:transform;letter-spacing:.04em}
   .lpk .flowers pre{color:#1F52D6}
   .lkp .flowers pre{color:#EAF1FF}
@@ -107,6 +111,7 @@
 <body>
 <div class="split">
   <div class="half lpk">
+    <div class="ascii-bg" aria-hidden="true"><ascii-art piece="himalayan-flower-valley" look="ascii" mono="#1F52D6" size="6" speed="0.9"></ascii-art></div>
     <div class="content">
       <div class="type">LPK <span class="pinyon">Mey</span></div>
       <p class="sub">Pelatihan kerja tata kecantikan — makeup artist, hair do, perawatan kulit, nail art.</p>
@@ -114,6 +119,7 @@
     </div>
   </div>
   <div class="half lkp">
+    <div class="ascii-bg" aria-hidden="true"><ascii-art piece="cherry-blossom-river" look="ascii" mono="#EAF1FF" size="6" speed="0.9"></ascii-art></div>
     <div class="content">
       <div class="type">LKP <span class="pinyon">Mey</span></div>
       <p class="sub">Lembaga kursus dan pelatihan kecantikan — tata rias, rambut, dan kulit.</p>
@@ -143,41 +149,8 @@
 
 
 
-<script>
-  // bunga ASCII mosaic ala referensi: shape dari ratusan karakter + flicker hidup
-  (function(){
-    if (document.querySelector('.flowers')) return;
-    const ARTS = ["\n                        :!S::o!%o!!!SS           \u00b7\n                      :S%S:t%:t:S:t:%!tSo!t:SS!\n               X!:!:!::S:X::#So:::o::!o:X!S!t:S!::\n     \u00b7       :%:St:#!:::St:::!%So:tXtoS!:!!tS!:!!!S\n             #:S#!#!:Xo#!SSXt:!X:SSt%So:t:!%o!tSoS\n              t:::ot:SS:X::::o:!X:St!:!!:St!:!o:!!!\n               !%SS!::!tt::SS!:!::S!tSoX!t:!@:SS!%:S\n              ::S:t::S:t:tXX:!t:S:X:SSS:!!!S:tt::@@:\n               t:!o!::S!S:S!:o!!:t::!Xo:!:!:XSt:@#\n                  !!!!t!to!X!:t!!t!t!toS%::               '\n       '                   !tS:!SS!St:%!! `\n                                                      '    \u00b7\n\n                                                \u00b7\n\n\n     '\n\n                                ||\n                          '     ||                 .           `\n                                t|                    \u00b7\n                                ||\n                                |                       `\n                             o\\\\ t        '             .\n                                |\n                                  /o\n        :                                                '", "                                                  '\n  \u00b7                     @::t!!::S:S!!#\n                      S:::oS#:S!t!@:StotStX!SXo\n            `  !S!%!:!:Stt:::X::!o::#o:!Xt!!SStS:o\n             ::t!#!@:oS:!o!!:o:StSo!!#:otX::!::@%:S\n             o!:!X:S#oS!:S!S!::!S:XS@:::X!Xt!:!!X#          `\n              S!oSo:tto!!X:@X:!t!:o!o:!t::So#:!t!S:\n               !::!:otSoS!SS#o!Xtoo!Xottt!t:!!:!SS:#\n              @St:St:X:!:!S:X!SS!!tS!t!::::t!XS:@#:%\n               #S::XtS!:SSSSt::#Xo::!!S:S::S!S!!::\n                  ::SS::!t!:tSXXX!t!!!Xo:!!\n                           Sotto%S!St!!:t\n                            \u00b7\n\n                                                             `\n\n                       '\n                           :\n\n                                |\n                                |\n                                |                : :\n                                ||\n                                ||\n            '                t\\\\'|                      :\n               \u00b7                |\n                                  /o                      .\n", "          `\n.                       @#So!!:o::tt!t\n  '                   !!!:::!tS:tott:!:t:S:S::!\n               !!::!:Stt!:!!S%:!StotStSoSS:X!St#@:\n             !#!!S::!::#:tXt:S:St::S:!!o!:tt!::!!:t\n             ::::!SS::XS!ttS:o::!St:tS:otoS:tX!X@!   `\n              #t@SS:!!@!:SS!S:::o:S:o:t!!!:::::to:o\n               S%:SS!:t!:oXS:o!!o:tSS@:t!SS!:#:!!SS!\n     '        S!::S::St!S:!!X!o:SXtS:X:#tt!:!SS!t:::\n               X:S:S!t!!:Sot!!oo:ttt%o:@!!#:!S::tS\n   .              :!to!Xo:!SSS:::t:#:tS!::!\n                    .   .  #:!@ot!:SS#!X:\n                        :\n\n\n                                          \u00b7    .\n                     :\n                                               .\n\n                        :       t|\n                ''           .  |            .\n                          '     |     \u00b7\n                                |\n                                |\n                             t\\\\ |\n                                |\n                                  /o\n                                                   :"];
-    const RAMP = [':', '!', 'S', 't', 'o', 'X', '%', '#', '@'];
-    document.querySelectorAll('.half').forEach((half, hi) => {
-      const box = document.createElement('div');
-      box.className = 'flowers'; box.setAttribute('aria-hidden', 'true');
-      const spots = [[5, 6, 15], [54, 50, 16], [28, 26, 10]];
-      spots.forEach(([x, y, fs], i) => {
-        const pre = document.createElement('pre');
-        pre.textContent = ARTS[(i + hi) % ARTS.length];
-        pre.style.cssText = 'left:' + x + '%;top:' + y + '%;font-size:' + fs + 'px;line-height:1.12;pointer-events:none;user-select:none;';
-        pre.style.opacity = (i === 0 ? .9 : (i === 1 ? .65 : .4));
-        pre.style.animation = 'fl-drift ' + (12 + Math.random() * 8) + 's ease-in-out ' + (-Math.random() * 12) + 's infinite alternate';
-        // flicker: ganti beberapa karakter acak tiap 260ms biar hidup kayak referensi
-        setInterval(() => {
-          const lines = pre.textContent.split('\n');
-          for (let k = 0; k < 26; k++) {
-            const r = Math.floor(Math.random() * lines.length);
-            if (!lines[r].length) continue;
-            const c = Math.floor(Math.random() * lines[r].length);
-            if (lines[r][c] !== ' ') {
-              lines[r] = lines[r].substring(0, c) + RAMP[Math.floor(Math.random() * RAMP.length)] + lines[r].substring(c + 1);
-            }
-          }
-          pre.textContent = lines.join('\n');
-        }, 260 + i * 40);
-        box.appendChild(pre);
-      });
-      half.prepend(box);
-    });
-  })();
-</script>
 
+
+<script type="module" src="/vendor/ascii-magic/runtime/ascii.js"></script>
 </body>
 </html>
