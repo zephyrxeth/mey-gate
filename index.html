@@ -72,6 +72,14 @@
     .top{top:18px;left:24px}
     .badge{display:none}
   }
+  
+  /* slider transition (container = .split) */
+  .half{transition:flex .8s cubic-bezier(.76,0,.24,1),opacity .55s ease .08s,transform .8s cubic-bezier(.76,0,.24,1)}
+  body.slide .half{pointer-events:none}
+  body.slide .half.active{flex:60}
+  body.slide .half.off{flex:.001;opacity:0;transform:translateX(-9%)}
+  body.slide .half.off.rev{transform:translateX(9%)}
+  body.slide .half .go{opacity:0}
   @media (prefers-reduced-motion: reduce){
     .half,.script,.go,.arrow{transition:none}
   }
@@ -103,7 +111,7 @@
     a.addEventListener('click', (e) => {
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       e.preventDefault();
-      const gate = document.querySelector('.gate') || document.body;
+      const gate = document.body;
       gate.classList.add('slide');
       a.classList.add('active');
       [...document.querySelectorAll('a.half')].filter(x => x !== a).forEach(x => { x.classList.add('off'); if (a.classList.contains('lkp')) x.classList.add('rev'); });
