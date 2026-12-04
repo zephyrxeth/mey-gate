@@ -97,5 +97,19 @@
     </div>
   </a>
 </div>
+<script>
+  // slider transition: panel tap -> melebar, panel lain nyempil & fade, lalu pindah
+  document.querySelectorAll('a.half').forEach(a => {
+    a.addEventListener('click', (e) => {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      e.preventDefault();
+      const gate = document.querySelector('.gate') || document.body;
+      gate.classList.add('slide');
+      a.classList.add('active');
+      [...document.querySelectorAll('a.half')].filter(x => x !== a).forEach(x => { x.classList.add('off'); if (a.classList.contains('lkp')) x.classList.add('rev'); });
+      setTimeout(() => { location.href = a.href; }, 680);
+    });
+  });
+</script>
 </body>
 </html>
