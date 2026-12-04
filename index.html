@@ -19,6 +19,12 @@
   .half{position:relative;flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(24px,5vw,72px);
     transition:flex .45s cubic-bezier(.4,0,.2,1);cursor:pointer;overflow:hidden}
   .half:hover,.half:focus-visible{flex:1.35;outline:none}
+  .half{cursor:default}
+  .half:hover .go,.half:focus-within .go{transform:none}
+  .go{cursor:pointer;font-size:16px;letter-spacing:.08em;padding:17px 40px;border-radius:999px;border:0;font-weight:700}
+  .go:hover{transform:translateY(-2px)}
+  .lpk .go:hover{box-shadow:0 14px 30px -10px rgba(31,82,214,.55)}
+  .lkp .go:hover{box-shadow:0 14px 30px -10px rgba(0,0,0,.5)}
   /* LPK — terang */
   .lpk{background:
     radial-gradient(55% 60% at 20% 12%, #DCE8FF 0%, transparent 60%),
@@ -33,7 +39,6 @@
   .lpk::before{mix-blend-mode:multiply}
   .lkp::before{mix-blend-mode:overlay}
   /* garis pembatas */
-  .divider{position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(31,82,214,.25);z-index:5}
   .content{position:relative;z-index:2}
   .pinyon{font-family:'Pinyon Script',cursive;font-weight:400;font-size:1.25em;line-height:0;letter-spacing:0}
   
@@ -55,67 +60,62 @@
   .mark{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-weight:800;font-size:11px;letter-spacing:.02em}
   .lpk .mark{background:var(--blue);color:#fff}
   .lkp .mark{background:rgba(143,176,255,.18);color:#DCE9FF;border:1px solid rgba(143,176,255,.4)}
-  .badge{position:absolute;top:clamp(20px,4vw,48px);right:clamp(24px,5vw,72px);z-index:2;font-size:11.5px;font-weight:600;
-    border-radius:999px;padding:6px 13px}
-  .lpk .badge{background:rgba(31,82,214,.08);color:#3E5AA8;border:1px solid #C9DAFF}
-  .lkp .badge{background:rgba(47,107,234,.18);color:#DCE9FF;border:1px solid rgba(143,176,255,.4)}
-  .arrow{transition:transform .25s}
-  .half:hover .arrow{transform:translateX(3px)}
+  .lpk
+  .lkp
+  .half:hover
   @media(max-width:820px){
     .split{flex-direction:column}
-    .divider{left:0;right:0;top:50%;bottom:auto;width:auto;height:1px}
     .half{padding:28px 24px 34px}
     .script{font-size:44px;margin-bottom:-.14em}
     .type{font-size:26px}
     .sub{display:none}
     .go{margin-top:16px;padding:10px 18px;font-size:13.5px}
     .top{top:18px;left:24px}
-    .badge{display:none}
   }
   
   /* slider transition (container = .split) */
-  .half{transition:flex .8s cubic-bezier(.76,0,.24,1),opacity .55s ease .08s,transform .8s cubic-bezier(.76,0,.24,1)}
+  .half{transition:flex 1.15s cubic-bezier(.6,.04,.2,1),opacity .75s ease .12s,transform 1.15s cubic-bezier(.6,.04,.2,1)}
   body.slide .half{pointer-events:none}
   body.slide .half.active{flex:60}
   body.slide .half.off{flex:.001;opacity:0;transform:translateX(-9%)}
   body.slide .half.off.rev{transform:translateX(9%)}
   body.slide .half .go{opacity:0}
   @media (prefers-reduced-motion: reduce){
-    .half,.script,.go,.arrow{transition:none}
+    .half,.script,.go,
   }
 </style>
 </head>
 <body>
 <div class="split">
-  <a class="half lpk" href="https://lpk-mey.vercel.app/">
-    <span class="badge">Lembaga Pelatihan Kerja</span>
+  <div class="half lpk">
     <div class="content">
       <div class="type">LPK <span class="pinyon">Mey</span></div>
       <p class="sub">Pelatihan kerja tata kecantikan — makeup artist, hair do, perawatan kulit, nail art.</p>
-      <span class="go">Masuk LPK <span class="arrow">→</span></span>
+      <button class="go" data-go="https://lpk-mey.vercel.app/">MASUK LPK</button>
     </div>
-  </a>
-  <div class="divider" aria-hidden="true"></div>
-  <a class="half lkp" href="https://lkp-mey.vercel.app/">
-    <span class="badge">Terdaftar resmi · Kemendikdasmen</span>
+  </div>
+  <div class="half lkp">
     <div class="content">
       <div class="type">LKP <span class="pinyon">Mey</span></div>
       <p class="sub">Lembaga kursus dan pelatihan kecantikan — tata rias, rambut, dan kulit.</p>
-      <span class="go">Masuk LKP <span class="arrow">→</span></span>
+      <button class="go" data-go="https://lkp-mey.vercel.app/">MASUK LKP</button>
     </div>
-  </a>
+  </div>
 </div>
 <script>
   // slider transition: panel tap -> melebar, panel lain nyempil & fade, lalu pindah
-  document.querySelectorAll('a.half').forEach(a => {
+  document.querySelectorAll('button.go[data-go]').forEach(a => {
     a.addEventListener('click', (e) => {
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       e.preventDefault();
       const gate = document.body;
       gate.classList.add('slide');
+      const half = a.closest('.half');
+      half.classList.add('active');
+      document.querySelectorAll('.half').forEach(x => { if (x !== half) { x.classList.add('off'); if (half.classList.contains('lkp')) x.classList.add('rev'); } });
       a.classList.add('active');
       [...document.querySelectorAll('a.half')].filter(x => x !== a).forEach(x => { x.classList.add('off'); if (a.classList.contains('lkp')) x.classList.add('rev'); });
-      setTimeout(() => { location.href = a.href; }, 900);
+      setTimeout(() => { location.href = a.dataset.go; }, 1000);
     });
   });
 </script>
