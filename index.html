@@ -111,6 +111,13 @@
   </div>
 </div>
 <script>
+  // pas balik dari LPK/LKP (bfcache), reset state biar gate fresh lagi
+  addEventListener('pageshow', (e) => {
+    if (e.persisted) {
+      document.body.classList.remove('slide');
+      document.querySelectorAll('.half').forEach(h => h.classList.remove('active', 'off', 'rev'));
+    }
+  });
   // sweep kembali (cepat): panel melebar ~0.45s, langsung navigate
   document.querySelectorAll('button.go[data-go]').forEach(b => {
     b.addEventListener('click', () => {
