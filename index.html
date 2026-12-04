@@ -74,7 +74,7 @@
   }
   
   /* slider transition (container = .split) */
-  .half{transition:flex 1.15s cubic-bezier(.6,.04,.2,1),opacity .75s ease .12s,transform 1.15s cubic-bezier(.6,.04,.2,1)}
+  .half{transition:flex .5s cubic-bezier(.5,.05,.3,1),opacity .4s ease .06s,transform .5s cubic-bezier(.5,.05,.3,1)}
   body.slide .half{pointer-events:none}
   body.slide .half.active{flex:60}
   body.slide .half.off{flex:.001;opacity:0;transform:translateX(-9%)}
@@ -103,9 +103,15 @@
   </div>
 </div>
 <script>
-  // entry page: langsung pindah, tanpa delay
+  // sweep kembali (cepat): panel melebar ~0.45s, langsung navigate
   document.querySelectorAll('button.go[data-go]').forEach(b => {
-    b.addEventListener('click', () => { location.href = b.dataset.go; });
+    b.addEventListener('click', () => {
+      const half = b.closest('.half');
+      document.body.classList.add('slide');
+      half.classList.add('active');
+      document.querySelectorAll('.half').forEach(x => { if (x !== half) { x.classList.add('off'); if (half.classList.contains('lkp')) x.classList.add('rev'); } });
+      setTimeout(() => { location.href = b.dataset.go; }, 480);
+    });
   });
 </script>
 </body>
