@@ -63,6 +63,15 @@
   .lpk
   .lkp
   .half:hover
+
+  /* === mobile ergonomics === */
+  html{-webkit-tap-highlight-color:transparent}
+  button{touch-action:manipulation}
+  @media(max-width:820px){
+    .flowers img{max-width:150px !important}
+    .half{padding-bottom:max(34px,env(safe-area-inset-bottom))}
+    .go{padding:16px 34px;min-height:48px}
+  }
   @media(max-width:820px){
     .split{flex-direction:column}
     .half{padding:28px 24px 34px}
