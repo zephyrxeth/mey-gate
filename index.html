@@ -152,7 +152,7 @@
     document.querySelectorAll('.half').forEach((half, hi) => {
       const box = document.createElement('div');
       box.className = 'flowers'; box.setAttribute('aria-hidden', 'true');
-      const spots = [[4, 10, 44], [58, 46, 48], [30, 70, 30]];
+      const spots = [[5, 6, 15], [54, 50, 16], [28, 26, 10]];
       spots.forEach(([x, y, fs], i) => {
         const pre = document.createElement('pre');
         pre.textContent = ARTS[(i + hi) % ARTS.length];
