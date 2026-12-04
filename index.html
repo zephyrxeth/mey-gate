@@ -80,6 +80,14 @@
   body.slide .half.off{flex:.001;opacity:0;transform:translateX(-9%)}
   body.slide .half.off.rev{transform:translateX(9%)}
   body.slide .half .go{opacity:0}
+  
+  /* bunga aesthetic: opacity rendah, warna invert section */
+  .flowers{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+  .flowers svg{position:absolute;animation:fl-drift linear infinite alternate}
+  @keyframes fl-drift{from{transform:translateY(-18px) rotate(-8deg)}to{transform:translateY(22px) rotate(10deg)}}
+  .lpk .flowers{color:rgba(255,255,255,.55);opacity:.16}
+  .lkp .flowers{color:rgba(31,82,214,.6);opacity:.14}
+  @media (prefers-reduced-motion: reduce){.flowers svg{animation:none}}
   @media (prefers-reduced-motion: reduce){
     .half,.script,.go,
   }
@@ -91,14 +99,14 @@
     <div class="content">
       <div class="type">LPK <span class="pinyon">Mey</span></div>
       <p class="sub">Pelatihan kerja tata kecantikan — makeup artist, hair do, perawatan kulit, nail art.</p>
-      <button class="go" data-go="https://lpk-mey.vercel.app/">MASUK LPK</button>
+      <button class="go" data-go="https://lpkmey.vercel.app/">MASUK LPK</button>
     </div>
   </div>
   <div class="half lkp">
     <div class="content">
       <div class="type">LKP <span class="pinyon">Mey</span></div>
       <p class="sub">Lembaga kursus dan pelatihan kecantikan — tata rias, rambut, dan kulit.</p>
-      <button class="go" data-go="https://lkp-mey.vercel.app/">MASUK LKP</button>
+      <button class="go" data-go="https://lkpmey.vercel.app/">MASUK LKP</button>
     </div>
   </div>
 </div>
@@ -113,6 +121,30 @@
       setTimeout(() => { location.href = b.dataset.go; }, 480);
     });
   });
+</script>
+<script>
+  // bunga: 6 per section, posisi & durasi acak, drift pelan
+  (function(){
+    const PETAL = '<g><ellipse cx="0" cy="-13" rx="5.5" ry="13" transform="rotate({A})"/><ellipse cx="0" cy="-13" rx="5.5" ry="13" transform="rotate({B})"/><ellipse cx="0" cy="-13" rx="5.5" ry="13" transform="rotate({C})"/><ellipse cx="0" cy="-13" rx="5.5" ry="13" transform="rotate({D})"/><ellipse cx="0" cy="-13" rx="5.5" ry="13" transform="rotate({E})"/><circle r="5" fill="currentColor"/></g>';
+    document.querySelectorAll('.half').forEach(half => {
+      const box = document.createElement('div');
+      box.className = 'flowers'; box.setAttribute('aria-hidden', 'true');
+      for (let i = 0; i < 7; i++) {
+        const size = 60 + Math.random() * 110;
+        const a = Math.random() * 72;
+        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('viewBox', '-40 -40 80 80');
+        svg.setAttribute('width', size); svg.setAttribute('height', size);
+        svg.style.left = (4 + Math.random() * 88) + '%';
+        svg.style.top = (2 + Math.random() * 82) + '%';
+        svg.style.animationDuration = (9 + Math.random() * 10) + 's';
+        svg.style.animationDelay = (-Math.random() * 10) + 's';
+        svg.innerHTML = PETAL.replace(/\{A\}/g, a).replace(/\{B\}/g, a + 72).replace(/\{C\}/g, a + 144).replace(/\{D\}/g, a + 216).replace(/\{E\}/g, a + 288);
+        box.appendChild(svg);
+      }
+      half.prepend(box);
+    });
+  })();
 </script>
 </body>
 </html>
