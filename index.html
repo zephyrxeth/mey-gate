@@ -141,10 +141,10 @@
     defs.innerHTML = '<defs>' +
       '<filter id="wc-edge" x="-30%" y="-30%" width="160%" height="160%">' +
         '<feTurbulence type="fractalNoise" baseFrequency="0.035 0.05" numOctaves="3" seed="7" result="n"/>' +
-        '<feDisplacementMap in="SourceGraphic" in2="n" scale="9"/>' +
+        '<feDisplacementMap in="SourceGraphic" in2="n" scale="6"/>' +
       '</filter>' +
-      '<radialGradient id="pg-blue"><stop offset="0" stop-color="#1F52D6" stop-opacity=".9"/><stop offset=".55" stop-color="#1F52D6" stop-opacity=".45"/><stop offset="1" stop-color="#1F52D6" stop-opacity="0"/></radialGradient>' +
-      '<radialGradient id="pg-white"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".85"/><stop offset=".55" stop-color="#DCE9FF" stop-opacity=".4"/><stop offset="1" stop-color="#DCE9FF" stop-opacity="0"/></radialGradient>' +
+      '<radialGradient id="pg-blue"><stop offset="0" stop-color="#1F52D6" stop-opacity=".85"/><stop offset=".62" stop-color="#2F6BEA" stop-opacity=".55"/><stop offset="1" stop-color="#2F6BEA" stop-opacity=".14"/></radialGradient>' +
+      '<radialGradient id="pg-white"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".9"/><stop offset=".62" stop-color="#EDF3FF" stop-opacity=".55"/><stop offset="1" stop-color="#EDF3FF" stop-opacity=".16"/></radialGradient>' +
     '</defs>';
     document.body.appendChild(defs);
     function flower(gradId){
@@ -154,10 +154,10 @@
       let petals = '';
       for (let i = 0; i < 6; i++) {
         const r = i * 60 + (Math.random() * 10 - 5);
-        petals += '<path d="M0 -14 C11 -26 24 -14 17 0 C14 6 8 9 0 9 C-8 9 -14 6 -17 0 C-24 -14 -11 -26 0 -14 Z" fill="url(#' + gradId + ')" transform="rotate(' + r + ')"/>';
+        petals += '<path d="M0 -16 C12 -30 27 -16 19 0 C15 8 9 11 0 11 C-9 11 -15 8 -19 0 C-27 -16 -12 -30 0 -16 Z" fill="url(#' + gradId + ')" transform="rotate(' + r + ')"/>';
       }
       svg.innerHTML = '<g filter="url(#wc-edge)">' +
-        '<circle r="26" fill="url(#' + gradId + ')" opacity=".5"/>' +
+        '<circle r="30" fill="url(#' + gradId + ')" opacity=".3"/>' +
         petals +
         '<circle r="3.5" fill="url(#' + gradId + ')"/></g>';
       return svg;
@@ -173,6 +173,7 @@
         svg.setAttribute('width', size); svg.setAttribute('height', size);
         svg.style.animationDuration = (11 + Math.random() * 8) + 's';
         svg.style.animationDelay = (-Math.random() * 12) + 's';
+        svg.style.opacity = (i % 3 === 0 ? 1 : (i % 3 === 1 ? .7 : .5));
         box.appendChild(svg);
       });
       half.prepend(box);
