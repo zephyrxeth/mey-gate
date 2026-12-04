@@ -35,20 +35,18 @@
   /* garis pembatas */
   .divider{position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(31,82,214,.25);z-index:5}
   .content{position:relative;z-index:2}
-  .script{font-family:'Pinyon Script',cursive;font-weight:400;font-size:clamp(52px,7vw,110px);line-height:1;display:block;
-    transform:rotate(-6deg);transform-origin:left bottom;margin-bottom:-.18em;pointer-events:none;
-    transition:transform .45s cubic-bezier(.4,0,.2,1)}
-  .lpk .script{color:var(--blue)}
-  .lkp .script{color:#8FB0FF}
-  .half:hover .script{transform:rotate(-6deg) translateY(-6px)}
+  .pinyon{font-family:'Pinyon Script',cursive;font-weight:400;font-size:1.25em;line-height:0;letter-spacing:0}
+  
+  
   .type{font-size:clamp(30px,3.6vw,54px);font-weight:700;letter-spacing:-.028em;line-height:1.04}
   .sub{margin-top:16px;font-size:clamp(13px,1.1vw,15.5px);max-width:38ch}
   .lpk .sub{color:#424245}
   .lkp .sub{color:#BBD0F5}
   .go{display:inline-flex;align-items:center;gap:8px;margin-top:26px;font-weight:600;font-size:clamp(13.5px,1.1vw,15px);
-    border-radius:999px;padding:12px 22px;transition:transform .25s, box-shadow .25s}
+    border-radius:999px;padding:12px 22px;transition:transform .25s, box-shadow .25s;backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);
+    box-shadow:inset 0 1px 1px rgba(255,255,255,.55),inset 0 -10px 20px rgba(255,255,255,.14)}
   .lpk .go{background:linear-gradient(120deg,#1F52D6,#2F6BEA);color:#fff}
-  .lkp .go{background:transparent;border:1px solid rgba(143,176,255,.5);color:#DCE9FF}
+  .lkp .go{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.28);color:#DCE9FF}
   .half:hover .go{transform:translateX(4px)}
   .lpk:hover .go{box-shadow:0 10px 24px -10px rgba(31,82,214,.5)}
   .lkp:hover .go{background:rgba(47,107,234,.14)}
@@ -85,8 +83,7 @@
     <div class="top"><span class="mark">MEY</span> LPK MEY</div>
     <span class="badge">Lembaga Pelatihan Kerja</span>
     <div class="content">
-      <span class="script" aria-hidden="true">mey</span>
-      <div class="type">LPK MEY</div>
+      <div class="type">LPK <span class="pinyon">MEY</span></div>
       <p class="sub">Pelatihan kerja tata kecantikan — makeup artist, hair do, perawatan kulit, nail art.</p>
       <span class="go">Masuk LPK <span class="arrow">→</span></span>
     </div>
@@ -96,8 +93,7 @@
     <div class="top"><span class="mark">MEY</span> LKP MEY</div>
     <span class="badge">Terdaftar resmi · Kemendikdasmen</span>
     <div class="content">
-      <span class="script" aria-hidden="true">mey</span>
-      <div class="type">LKP MEY</div>
+      <div class="type">LKP <span class="pinyon">MEY</span></div>
       <p class="sub">Lembaga kursus dan pelatihan kecantikan — tata rias, rambut, dan kulit.</p>
       <span class="go">Masuk LKP <span class="arrow">→</span></span>
     </div>
