@@ -83,7 +83,7 @@
   
 /* bunga watercolor: opacity rendah, warna invert section */
   .flowers{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
-  .flowers svg{position:absolute;animation:fl-drift ease-in-out infinite alternate;will-change:transform}
+  .flowers img{position:absolute;will-change:transform}
   @keyframes fl-drift{from{transform:translate(-14px,-20px) rotate(-7deg) scale(1)}to{transform:translate(16px,24px) rotate(8deg) scale(1.07)}}
   .lpk .flowers{opacity:.16}
   .lkp .flowers{opacity:.15}
@@ -130,51 +130,24 @@
   });
 </script>
 
+
 <script>
-  // bunga watercolor: kelopak blob organik + displacement, gradasi bleed ke tepi
+  // bunga watercolor (asset PNG hasil generate): drift pelan, opacity rendah
   (function(){
     if (document.querySelector('.flowers')) return;
-    const NS = 'http://www.w3.org/2000/svg';
-    const defs = document.createElementNS(NS, 'svg');
-    defs.setAttribute('width', '0'); defs.setAttribute('height', '0');
-    defs.setAttribute('aria-hidden', 'true'); defs.style.position = 'absolute';
-    defs.innerHTML = '<defs>' +
-      '<filter id="wc-edge" x="-30%" y="-30%" width="160%" height="160%">' +
-        '<feTurbulence type="fractalNoise" baseFrequency="0.035 0.05" numOctaves="3" seed="7" result="n"/>' +
-        '<feDisplacementMap in="SourceGraphic" in2="n" scale="6"/>' +
-      '</filter>' +
-      '<radialGradient id="pg-blue"><stop offset="0" stop-color="#1F52D6" stop-opacity=".85"/><stop offset=".62" stop-color="#2F6BEA" stop-opacity=".55"/><stop offset="1" stop-color="#2F6BEA" stop-opacity=".14"/></radialGradient>' +
-      '<radialGradient id="pg-white"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".9"/><stop offset=".62" stop-color="#EDF3FF" stop-opacity=".55"/><stop offset="1" stop-color="#EDF3FF" stop-opacity=".16"/></radialGradient>' +
-    '</defs>';
-    document.body.appendChild(defs);
-    function flower(gradId){
-      const svg = document.createElementNS(NS, 'svg');
-      svg.setAttribute('viewBox', '-50 -50 100 100');
-      svg.setAttribute('aria-hidden', 'true');
-      let petals = '';
-      for (let i = 0; i < 6; i++) {
-        const r = i * 60 + (Math.random() * 10 - 5);
-        petals += '<path d="M0 -16 C12 -30 27 -16 19 0 C15 8 9 11 0 11 C-9 11 -15 8 -19 0 C-27 -16 -12 -30 0 -16 Z" fill="url(#' + gradId + ')" transform="rotate(' + r + ')"/>';
-      }
-      svg.innerHTML = '<g filter="url(#wc-edge)">' +
-        '<circle r="30" fill="url(#' + gradId + ')" opacity=".3"/>' +
-        petals +
-        '<circle r="3.5" fill="url(#' + gradId + ')"/></g>';
-      return svg;
-    }
     document.querySelectorAll('.half').forEach(half => {
-      const grad = half.classList.contains('lkp') ? 'pg-white' : 'pg-blue';
+      const base = half.classList.contains('lkp') ? 'flower-white' : 'flower-blue';
       const box = document.createElement('div');
       box.className = 'flowers'; box.setAttribute('aria-hidden', 'true');
-      const spots = [[10,14,190],[64,6,150],[84,44,210],[24,52,160],[52,72,230],[88,80,140],[38,30,120]];
+      const spots = [[8,10,300],[60,4,230],[80,40,330],[20,50,260],[50,68,360],[86,78,220],[36,26,190],[70,84,280]];
       spots.forEach(([x, y, size], i) => {
-        const svg = flower(grad);
-        svg.style.left = x + '%'; svg.style.top = y + '%';
-        svg.setAttribute('width', size); svg.setAttribute('height', size);
-        svg.style.animationDuration = (11 + Math.random() * 8) + 's';
-        svg.style.animationDelay = (-Math.random() * 12) + 's';
-        svg.style.opacity = (i % 3 === 0 ? 1 : (i % 3 === 1 ? .7 : .5));
-        box.appendChild(svg);
+        const img = document.createElement('img');
+        img.src = base + '-' + (i % 3) + '.png';
+        img.alt = ''; img.setAttribute('aria-hidden', 'true'); img.draggable = false;
+        img.style.cssText = 'position:absolute;left:' + x + '%;top:' + y + '%;width:' + size + 'px;pointer-events:none;user-select:none;';
+        img.style.animation = 'fl-drift ' + (11 + Math.random() * 8) + 's ease-in-out ' + (-Math.random() * 12) + 's infinite alternate';
+        img.style.opacity = (i % 3 === 0 ? 1 : (i % 3 === 1 ? .65 : .45));
+        box.appendChild(img);
       });
       half.prepend(box);
     });
